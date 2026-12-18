@@ -64,6 +64,11 @@ object PokeFactionStockage {
         get() = prefs.getString("fabric_installe", null)
         set(v) = prefs.edit { putString("fabric_installe", v) }
 
+    /** Dernière recherche d'une nouvelle version de l'appli (ms) : à jour, ou « Plus tard ». */
+    var derniereVerifAppli: Long
+        get() = prefs.getLong("derniere_verif_appli", 0L)
+        set(v) = prefs.edit { putLong("derniere_verif_appli", v) }
+
     /** Dernière vérification complète des fichiers réussie (ms). */
     var derniereSynchro: Long
         get() = prefs.getLong("derniere_synchro", 0L)

@@ -178,7 +178,7 @@ class LauncherUpgradeViewModel: ViewModel() {
      */
     private suspend fun fetchRemoteData(): RemoteData? {
         // PokéFaction : pas de recherche des versions de Zalith Launcher (elles proposeraient l'appli officielle).
-        // Les nouvelles versions de PokéFaction Mobile sont annoncées sur le site et le Discord.
+        // Les nouvelles versions de PokéFaction Mobile sont cherchées par pokefaction/MiseAJourAppli.kt (releases GitHub de kogareyli/pokefaction-mobile).
         if (true) return null
         return withContext(Dispatchers.IO) {
             runCatching {

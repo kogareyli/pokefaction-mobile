@@ -94,9 +94,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-private val OR = Color(0xFFF5B50C)
-private val NOIR = Color(0xFF0E0E0E)
-private val GRIS = Color(0xFFB9B4A8)
+internal val OR = Color(0xFFF5B50C)
+internal val NOIR = Color(0xFF0E0E0E)
+internal val GRIS = Color(0xFFB9B4A8)
 
 /** Installation en cours (gardée hors de l'écran : elle continue si l'écran est recréé). */
 object InstallationEnCours {

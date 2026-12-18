@@ -8,6 +8,7 @@ Modifications (décembre 2026, PokéFaction) :
 - ticket de connexion PokéFaction écrit avant chaque lancement, connexion directe au serveur ;
 - réglages de départ pour téléphone et pour console (AYN Thor), touches Cobblemon sur la manette et l’écran tactile ;
 - traduction française de l’interface ;
+- mise à jour de l’appli elle-même (depuis la 1.0.1) : au démarrage, au plus une fois par jour, l’appli lit la dernière release de ce dépôt (tag `vX.Y.Z`), propose la nouvelle version, télécharge `PokeFaction-Mobile.apk` (ou `PokeFaction-Thor.apk` pour la version console), vérifie sa taille et son empreinte SHA-256, puis ouvre l’installeur d’Android ;
 - pas de recherche des mises à jour de Zalith Launcher, pas de visite guidée, de fenêtre « soutiens du mois » ni de mascotte au démarrage (les crédits restent dans « À propos ») ;
 - bibliothèque PetLib reprise déjà compilée de Zalith Launcher 2.9.3 (le code Rust est dans `PetLib/rust`).
 

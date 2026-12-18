@@ -40,6 +40,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.movtery.guide.GuideHost
 import com.movtery.petlib.PetGazeRouter
+import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.context.COPY_LABEL_LINK
 import com.movtery.zalithlauncher.coroutine.Task
@@ -56,6 +57,8 @@ import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.notification.NotificationManager
 import com.movtery.zalithlauncher.path.PathManager
 import com.movtery.zalithlauncher.path.URL_SUPPORT
+import com.movtery.zalithlauncher.pokefaction.DialogueMiseAJour
+import com.movtery.zalithlauncher.pokefaction.MiseAJourAppli
 import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.ui.AndroidStringText
@@ -85,7 +88,6 @@ import com.movtery.zalithlauncher.ui.theme.festivals.FestivalTapObserver
 import com.movtery.zalithlauncher.ui.theme.showThemed
 import com.movtery.zalithlauncher.ui.toAndroidString
 import com.movtery.zalithlauncher.ui.vulkan_checker.VulkanChecker
-import com.movtery.zalithlauncher.upgrade.TooFrequentOperationException
 import com.movtery.zalithlauncher.upgrade.UpgradePrefs
 import com.movtery.zalithlauncher.utils.compareLangTag
 import com.movtery.zalithlauncher.utils.copyText
@@ -234,6 +236,9 @@ class MainActivity : BaseAppCompatActivity() {
                 launcherUpgradeViewModel.checkOnAppStart()
             }
         }
+
+        // PokéFaction : nouvelle version de l'appli ? (dernière release de kogareyli/pokefaction-mobile, au plus une fois par jour)
+        if (!isImporting) MiseAJourAppli.verifierAuDemarrage(this)
 
         //拉取当月赞助者数据
         lifecycleScope.launch {
@@ -518,6 +523,9 @@ class MainActivity : BaseAppCompatActivity() {
                     onLinkClick = { eventViewModel.sendEvent(EventViewModel.Event.OpenLink(it)) }
                 )
 
+                // PokéFaction : fenêtre « Nouvelle version de PokéFaction Mobile » (téléchargement puis installeur d'Android)
+                DialogueMiseAJour()
+
                 //当月赞助者对话框 / 上月赞助者结算报告
                 SponsorsDialog(
                     viewModel = sponsorsViewModel,
@@ -602,32 +610,18 @@ class MainActivity : BaseAppCompatActivity() {
      * 检查启动器更新
      */
     private fun checkUpdate() {
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                val success = launcherUpgradeViewModel.checkManually(
-                    onInProgress = {
-                        withContext(Dispatchers.Main) {
-                            Toast.makeText(this@MainActivity, getString(R.string.generic_in_progress), Toast.LENGTH_SHORT).show()
-                        }
-                    },
-                    onIsLatest = {
-                        withContext(Dispatchers.Main) {
-                            Toast.makeText(this@MainActivity, getString(R.string.upgrade_is_latest), Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                )
-                if (!success) throw RuntimeException()
+        // PokéFaction : cherche les nouvelles versions de PokéFaction Mobile (GitHub), plus celles de Zalith Launcher
+        lifecycleScope.launch {
+            Toast.makeText(this@MainActivity, "Recherche d'une nouvelle version…", Toast.LENGTH_SHORT).show()
+            val texte = try {
+                if (MiseAJourAppli.verifierMaintenant(this@MainActivity) != null) null
+                else "PokéFaction Mobile est à jour (version ${BuildConfig.VERSION_NAME})."
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: TooFrequentOperationException) {
-                //太频繁了
-                return@launch
             } catch (_: Exception) {
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@MainActivity, getString(R.string.upgrade_get_remote_failed), Toast.LENGTH_SHORT).show()
-                }
-                return@launch
+                "Impossible de vérifier les mises à jour. Vérifie ta connexion internet."
             }
+            texte?.let { Toast.makeText(this@MainActivity, it, Toast.LENGTH_LONG).show() }
         }
     }
 
@@ -805,6 +799,8 @@ class MainActivity : BaseAppCompatActivity() {
         super.onResume()
         ControlManager.checkDefaultAndRefresh(this@MainActivity)
         LocalFileRevisions.revalidateAll()
+        // PokéFaction : retour des réglages « Installer des applis inconnues » -> l'installation de la mise à jour démarre
+        MiseAJourAppli.auRetour(this@MainActivity)
     }
 
     @SuppressLint("RestrictedApi")
