@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "a_lire": "Pack PokeFaction pour l'APK Android. Les fichiers viennent de web/files/manifest.json (le meme pack que sur PC). Ici : ce qu'on retire sur telephone. Chemins du manifeste, debut du nom, majuscules ignorees. exclus = les deux APK ; exclus_normal = APK pour tous ; exclus_thor = APK console. Ne jamais retirer un mod de contenu (blocs, objets, Pokemon) : le serveur refuserait la connexion. packs_retires = packs integres a des mods retires. packs_actifs / packs_incompatibles vides = liste du PC moins les packs retires.",
+  "instance": "PokeFaction",
+  "exclus": [
+    "mods/iris-",
+    "mods/continuity-",
+    "shaderpacks/",
+    "resourcepacks/clean connected glass",
+    "resourcepacks/emissive-cobblemon-ores",
+    "resourcepacks/freshanimations",
+    "resourcepacks/-1.21.2 fresh moves",
+    "resourcepacks/icon fresh",
+    "resourcepacks/drodis blazes fa"
+  ],
+  "exclus_normal": [
+    "resourcepacks/3d crops revamped",
+    "resourcepacks/e19 cobblemon minimap icons"
+  ],
+  "exclus_thor": [],
+  "packs_retires": [
+    "continuity:",
+    "vanillabackport:freshly_animated"
+  ],
+  "packs_proposes": [
+    "Clean Connected Glass.zip",
+    "3D Crops Revamped v3.zip",
+    "Glowing Trim Armors MG-5.0.zip",
+    "Drodis Blazes 1.4.1.zip",
+    "Drodis Blazes FA 1.2.zip"
+  ],
+  "packs_actifs": [],
+  "packs_incompatibles": [],
+  "ajouts": []
+}
